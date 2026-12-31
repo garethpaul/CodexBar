@@ -66,6 +66,8 @@ struct MenuCardModelTests {
         #expect(model.subtitleText.hasPrefix("Updated"))
         #expect(model.progressColor != Color.clear)
         #expect(model.metrics[1].resetText?.isEmpty == false)
+        #expect(model.metrics[0].weeklyRunway == nil)
+        #expect(model.metrics[1].weeklyRunway?.days.count == 7)
     }
 
     @Test
@@ -124,6 +126,8 @@ struct MenuCardModelTests {
         #expect(model.metrics.first?.percent == 22)
         #expect(model.metrics.first?.percentLabel.contains("used") == true)
         #expect(model.metrics.contains { $0.title == "Code review" && $0.percent == 27 })
+        #expect(model.metrics.first { $0.id == "secondary" }?.weeklyRunway?.days.count == 7)
+        #expect(model.metrics.first { $0.id == "code-review" }?.weeklyRunway == nil)
     }
 
     @Test

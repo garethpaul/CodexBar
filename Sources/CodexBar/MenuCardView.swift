@@ -35,6 +35,7 @@ struct UsageMenuCardView: View {
             let detailRightText: String?
             let pacePercent: Double?
             let paceOnTop: Bool
+            var weeklyRunway: WeeklyUsageRunway?
 
             var percentLabel: String {
                 String(format: "%.0f%% %@", self.percent, self.percentStyle.labelSuffix)
@@ -337,7 +338,10 @@ private struct MetricRow: View {
                             .lineLimit(1)
                     }
                 }
-                if self.metric.detailLeftText != nil || self.metric.detailRightText != nil {
+                if let runway = self.metric.weeklyRunway {
+                    WeeklyUsageRunwayView(runway: runway, forecast: self.metric.detailRightText)
+                        .padding(.top, 3)
+                } else if self.metric.detailLeftText != nil || self.metric.detailRightText != nil {
                     HStack(alignment: .firstTextBaseline) {
                         if let detailLeft = self.metric.detailLeftText {
                             Text(detailLeft)
@@ -791,7 +795,8 @@ extension UsageMenuCardView.Model {
                 detailLeftText: paceDetail?.leftLabel,
                 detailRightText: paceDetail?.rightLabel,
                 pacePercent: paceDetail?.pacePercent,
-                paceOnTop: paceDetail?.paceOnTop ?? true))
+                paceOnTop: paceDetail?.paceOnTop ?? true,
+                weeklyRunway: input.provider == .codex ? WeeklyUsageRunway.make(window: weekly, now: input.now) : nil))
         }
         if input.metadata.supportsOpus, let opus = snapshot.tertiary {
             metrics.append(Metric(
